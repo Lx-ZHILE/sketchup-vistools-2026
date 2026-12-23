@@ -2,17 +2,19 @@
 
 SketchUp 2021–2026 显隐工具：按标签或图元快速孤立、隐藏、冻结与解冻。
 
-基于 [Dana Woodman / Daniel A. Rathbun 的 VisTools](https://github.com/DanRathbun/sketchup-vistools)（MIT License）更新适配，保留全部 7 个命令与原作者版权声明。使用独立命名空间 `IntrepidBear::VisTools2026`，可与旧版 VisTools 并存不冲突。
+基于 [Dana Woodman / Daniel A. Rathbun 的 VisTools](https://github.com/DanRathbun/sketchup-vistools)（MIT License）更新适配，保留全部 7 个命令与原作者版权声明。独立命名空间 `IntrepidBear::VisTools2026`，可与旧版 VisTools 并存不冲突。
 
-## 安装
+## 安装（单文件版，最简单）
 
-1. 下载 `VisTools2026.rbz`
-2. SketchUp 中打开 **窗口 → 扩展程序管理器 → 安装扩展程序**，选中该文件
+1. 下载本仓库的 `VisTools2026.rb`
+2. 复制到 SketchUp 的 Plugins 目录：
+   - Windows：`%AppData%\SketchUp\SketchUp 2026\SketchUp\Plugins\`
+   - macOS：`~/Library/Application Support/SketchUp 2026/SketchUp/Plugins/`
 3. 重启 SketchUp
 
-也可手动解压到 Plugins 目录：保持 `load_VisTools2026.rb` 在 Plugins 根目录，`IntrepidBear/VisTools2026/` 整个目录同级放置。
+图标与简/繁中文语言词条已全部内嵌在单个 `.rb` 文件中，首次加载时自动把图标生成到系统临时目录，无需额外文件夹或图片资源。
 
-安装后入口：**扩展程序 → 显隐工具 2026**，同时在右键菜单和工具栏中也有一份。
+安装后入口：**扩展程序 → 显隐工具 2026**（工具栏与右键菜单中也有入口）。
 
 ## 功能
 
@@ -28,7 +30,7 @@ SketchUp 2021–2026 显隐工具：按标签或图元快速孤立、隐藏、�
 
 所有操作均为一次 `Ctrl+Z` 可撤销的模型操作。
 
-## 2026 版更新内容（v2.0.0）
+## v2.0.0 更新内容
 
 - 修复 `active_path` 为 `nil` 时的崩溃（顶层未进入组编辑时）
 - 改用 `active_entities`，在组/组件编辑上下文内正确工作
@@ -36,8 +38,8 @@ SketchUp 2021–2026 显隐工具：按标签或图元快速孤立、隐藏、�
 - 隔离前自动切到默认标签，去除原版「当前标签除外」的限制
 - 递归处理嵌套组/组件的冻结与显示，带循环引用去重；冻结对象内部不误显
 - 简繁中文术语更新为「标签 / 孤立 / 冻结」，菜单改用 `Extensions`
-- 所有语言文件统一到 `VisTools2026` 命名空间，并设英文默认兜底
-- 单个实体设置可见性失败时跳过，避免整批操作回滚
+- 单实体可见性设置失败时跳过，避免整批操作回滚
+- 单文件自包含打包：内嵌全部语言词条与 14 个工具栏图标
 
 ## 使用前提
 
@@ -45,7 +47,7 @@ SketchUp 2021–2026 显隐工具：按标签或图元快速孤立、隐藏、�
 
 ## 许可与致谢
 
-MIT License，见 `IntrepidBear/VisTools2026/LICENCE.txt`。
+MIT License，见 `LICENCE.txt`。
 
 - 原始作者：Dana Woodman（v1.0–v1.1.0）
 - 后续维护：Daniel A. Rathbun（v1.2.0+）
